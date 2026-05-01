@@ -1,0 +1,17 @@
+[Unit]
+Description=PonyForge Coding Agent
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/pony-workspace
+ExecStart=/usr/bin/node %h/pony-workspace/ponyforge.mjs --task "%i"
+ExecStop=/bin/kill -SIGTERM $MAINPID
+TimeoutStopSec=30
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
