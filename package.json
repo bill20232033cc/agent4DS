@@ -1,0 +1,19 @@
+{
+  "name": "ponyforge",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "ponyforge.mjs",
+  "scripts": {
+    "start": "node ponyforge.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "openai": "^4.73.0",
+    "dotenv": "^16.4.5",
+    "chardet": "^2.0.0",
+    "iconv-lite": "^0.6.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+.env
+.ponyforge/
+*.log
+.DS_Store
