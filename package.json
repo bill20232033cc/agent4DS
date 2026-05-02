@@ -4,12 +4,15 @@
   "type": "module",
   "main": "ponyforge.mjs",
   "scripts": {
-    "start": "node ponyforge.mjs",
-    "test": "node --test tests/"
+    "start": "node src/index.js",
+    "start:agent": "node ponyforge.mjs",
+    "test": "node --test 'tests/*.test.js'",
+    "lint": "node --check src/index.js && node --check src/store.js && node --check src/routes/todos.js && node --check tests/todos.test.js"
   },
   "dependencies": {
     "chardet": "^2.1.1",
     "dotenv": "^16.6.1",
+    "express": "^4.21.0",
     "iconv-lite": "^0.6.3",
     "openai": "^4.104.0"
   },
