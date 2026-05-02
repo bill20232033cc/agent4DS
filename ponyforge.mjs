@@ -289,6 +289,10 @@ async function runAgent(task, runId, stashRef) {
       try {
         const parsed = JSON.parse(jsonStr);
         toolCall = parsed.tool_call || parsed;
+        if (toolCall.args && toolCall.args.intent) {
+          toolCall.intent = toolCall.args.intent;
+          delete toolCall.args.intent;
+        }
       } catch (parseErr) {
         logParseError(assistantContent, runId);
         messages.push({ role: 'user', content: 'JSON 解析失败，请重新输出。原始内容已记录。' });

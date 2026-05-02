@@ -13,8 +13,10 @@ ${phaseHint ? `\n【当前阶段约束】\n${phaseHint}\n` : ''}
 3. 调用 propose_edit 时，你只需声明 intent，绝对不要生成具体的 search_block 或 replace_block。Executor 会接管。
 
 【输出约束】
-必须且只能输出如下 JSON 格式：
-{"tool_call": {"name": "<tool_name>", "args": {...}}, "intent": "<本步操作的语义意图>"}`;
+必须且只能输出如下 JSON 格式（注意 intent 是顶层键，绝不要放在 args 内部）：
+{"tool_call": {"name": "<tool_name>", "args": {...}}, "intent": "<本步操作的语义意图>"}
+
+⚠️ 重要：intent 必须是与 tool_call 并列的顶层属性，绝对不要放入 args 对象中。`;
 }
 
 export function getExecutorSystemPrompt() {
